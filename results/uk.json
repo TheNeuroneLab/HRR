@@ -1,0 +1,88 @@
+{
+ "bands": {
+  "over 1000": {
+   "tables": 69928,
+   "none": 58,
+   "unique": 1817,
+   "hid": 0,
+   "zero": 12863,
+   "zero_pos": 2659,
+   "cells": 7397,
+   "cell_unique": 4085,
+   "pairs": 383,
+   "agree": 373
+  },
+  "505-1000": {
+   "tables": 11936,
+   "none": 46,
+   "unique": 3696,
+   "hid": 0,
+   "zero": 3266,
+   "zero_pos": 1843,
+   "cells": 18861,
+   "cell_unique": 18861,
+   "pairs": 3448,
+   "agree": 3264
+  },
+  "105-250": {
+   "tables": 7753,
+   "none": 53,
+   "unique": 6193,
+   "hid": 0,
+   "zero": 2617,
+   "zero_pos": 1753,
+   "cells": 24407,
+   "cell_unique": 24407,
+   "pairs": 13277,
+   "agree": 12680
+  },
+  "25-50": {
+   "tables": 3783,
+   "none": 16,
+   "unique": 3555,
+   "hid": 0,
+   "zero": 2592,
+   "zero_pos": 1969,
+   "cells": 11777,
+   "cell_unique": 11777,
+   "pairs": 8743,
+   "agree": 8661
+  },
+  "255-500": {
+   "tables": 8319,
+   "none": 27,
+   "unique": 5168,
+   "hid": 0,
+   "zero": 2326,
+   "zero_pos": 1511,
+   "cells": 24066,
+   "cell_unique": 24066,
+   "pairs": 8340,
+   "agree": 8085
+  },
+  "55-100": {
+   "tables": 3754,
+   "none": 28,
+   "unique": 3354,
+   "hid": 0,
+   "zero": 1828,
+   "zero_pos": 1237,
+   "cells": 12155,
+   "cell_unique": 12155,
+   "pairs": 8118,
+   "agree": 7783
+  }
+ },
+ "total": {
+  "tables": 105473,
+  "none": 228,
+  "unique": 23783,
+  "hid": 0,
+  "zero": 25492,
+  "zero_pos": 10972,
+  "cells": 98663,
+  "cell_unique": 95351,
+  "pairs": 42309,
+  "agree": 40846
+ }
+}

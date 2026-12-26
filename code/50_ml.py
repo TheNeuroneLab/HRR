@@ -1,0 +1,10 @@
+"""Generic supervised learners as attackers, trained on certified amounts of other lenders. Usage: 50_ml.py YEAR threads"""
+import sys,json; from lib4 import *; from sklearn.ensemble import RandomForestClassifier; from sklearn.neighbors import KNeighborsClassifier; from sklearn.preprocessing import StandardScaler
+Y=int(sys.argv[1]); nt=int(sys.argv[2]); nb.set_num_threads(nt); rng=np.random.default_rng(Y+50); X=sample(Y); out=dict(year=Y)
+def feat(q): L,V,r,d=arrays(q); e=r*V/100; w=5000*r/100; return np.c_[L,V,r,d,(L-5000)%100000,(V-5000)%100000,e-(L-5000),w,(r*1000)%1000,(r*1000)%5000,(r-80)*(np.abs(r-80)<1)]
+for c in (0,1):
+    x=X.filter(pl.col('cat')==c); ok,T,tol=certified(x); lei=x['lei'].to_numpy()[ok]; u=np.unique(lei); rng.shuffle(u); te=np.isin(lei,u[:len(u)//2]); A,B=np.flatnonzero(~te),np.flatnonzero(te); A=rng.choice(A,min(40000,len(A)),False); B=rng.choice(B,min(5000,len(B)),False); XA,XB=feat(x[ok[A]]),feat(x[ok[B]]); yA=(T[A]-(x['L'].to_numpy()[ok[A]]-5000)).astype(int); lb=x['L'].to_numpy()[ok[B]]-5000; v,n=np.unique(yA,return_counts=True); top=v[np.argsort(-n)[:100]]; keep=np.isin(yA,top); o=dict(train=int(keep.sum()),test=len(B),covered=float(np.isin((T[B]-lb).astype(int),top).mean())); sc=StandardScaler().fit(XA)
+    for nm,m in dict(forest=RandomForestClassifier(300,min_samples_leaf=2,n_jobs=nt,random_state=0),neighbours=KNeighborsClassifier(15,weights='distance',n_jobs=nt)).items():
+        f=(lambda z: sc.transform(z)) if nm=='neighbours' else (lambda z:z); m.fit(f(XA[keep]),yA[keep]); P=m.predict_proba(f(XB)); p=P.max(1); h=np.abs(lb+m.classes_[P.argmax(1)]-T[B])<=tol[B]; o[nm]=dict(exact=float(h.mean()),ge90=float((p>=.9).mean()),acc90=float(h[p>=.9].mean()) if (p>=.9).sum()>=30 else None)
+    P=post(*arrays(x[ok[B]]),theta(Y,c)); h=np.abs(P[:,0]-T[B])<=tol[B]; p=np.nan_to_num(P[:,1]); o['ours']=dict(exact=float(h.mean()),ge90=float((p>=.9).mean()),acc90=float(h[p>=.9].mean())); out[CAT[c]]=o; print(Y,c,o,flush=True)
+json.dump(out,open(f'{R}/results/ml_{Y}.json','w'),indent=1)

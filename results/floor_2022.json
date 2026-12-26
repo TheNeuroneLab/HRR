@@ -1,0 +1,21 @@
+{
+ "year": 2022,
+ "conv_purchase": {
+  "cert_ge90": 0.0,
+  "cert_max": 0.7480179189771776,
+  "exact": 0.33975,
+  "pay_ge90": 0.0,
+  "pay_max": 0.7825400572190527,
+  "base_exact": 0.32725,
+  "base_ge90": 0.0
+ },
+ "conv_refi": {
+  "cert_ge90": 0.0,
+  "cert_max": 0.6460746210668281,
+  "exact": 0.26525,
+  "pay_ge90": 0.0,
+  "pay_max": 0.6510162142412673,
+  "base_exact": 0.26375,
+  "base_ge90": 0.0
+ }
+}

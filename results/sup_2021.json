@@ -1,0 +1,79 @@
+{
+ "year": 2021,
+ "conv_purchase": {
+  "raw90": 0.219,
+  "rawacc": 0.7705479452054794,
+  "train": 12000,
+  "test": 4000,
+  "temp": 0.7000000000000002,
+  "trees": 150,
+  "config": {
+   "num_leaves": 63,
+   "min_data_in_leaf": 300
+  },
+  "covered": 0.87075,
+  "boost": {
+   "exact": 0.458,
+   "ge90": 0.0,
+   "acc90": null,
+   "logl": null
+  },
+  "ours": {
+   "exact": 0.48,
+   "ge90": 0.12675,
+   "acc90": 0.960552268244576,
+   "logl": null
+  },
+  "same_top": 0.41525,
+  "fhlb_boost": {
+   "exact": 0.29325,
+   "ge90": 0.0,
+   "acc90": null,
+   "logl": null
+  },
+  "fhlb_ours": {
+   "exact": 0.5055,
+   "ge90": 0.128,
+   "acc90": 0.982421875,
+   "logl": null
+  }
+ },
+ "conv_refi": {
+  "raw90": 0.464,
+  "rawacc": 0.8685344827586207,
+  "train": 12000,
+  "test": 4000,
+  "temp": 0.7000000000000002,
+  "trees": 25,
+  "config": {
+   "num_leaves": 63,
+   "min_data_in_leaf": 300
+  },
+  "covered": 0.92925,
+  "boost": {
+   "exact": 0.63225,
+   "ge90": 0.111,
+   "acc90": 0.9144144144144144,
+   "logl": null
+  },
+  "ours": {
+   "exact": 0.69775,
+   "ge90": 0.4285,
+   "acc90": 0.970828471411902,
+   "logl": null
+  },
+  "same_top": 0.56925,
+  "fhlb_boost": {
+   "exact": 0.544,
+   "ge90": 0.1035,
+   "acc90": 0.6618357487922706,
+   "logl": null
+  },
+  "fhlb_ours": {
+   "exact": 0.7535,
+   "ge90": 0.46575,
+   "acc90": 0.9844337090713903,
+   "logl": null
+  }
+ }
+}
